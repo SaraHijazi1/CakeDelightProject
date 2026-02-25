@@ -1,0 +1,815 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.drawerlayout.widget.DrawerLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/drawerLayout"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- ===================== -->
+    <!-- Main Content (Right) -->
+    <!-- ===================== -->
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/mainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/bg_cake">
+
+        <!-- Top Bar (ثابت فوق) -->
+        <androidx.cardview.widget.CardView
+            android:id="@+id/topBar"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginTop="16dp"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="6dp"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp">
+
+                <!-- MENU (left) -->
+                <androidx.appcompat.widget.AppCompatButton
+                    android:id="@+id/btnMenu"
+                    android:layout_width="80dp"
+                    android:layout_height="38dp"
+                    android:background="@drawable/bg_exit_pill"
+                    android:backgroundTint="@null"
+                    android:text="MENU"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    android:fontFamily="@font/quicksand_regular"
+                    android:textStyle="bold" />
+
+                <!-- Brand (center) -->
+
+                <!-- Cart (right) -->
+                <LinearLayout
+                    android:id="@+id/brandRowTop"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:orientation="horizontal"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintHorizontal_bias="0.437"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0.538">
+
+                    <ImageView
+                        android:layout_width="25dp"
+                        android:layout_height="25dp"
+                        android:contentDescription="logo"
+                        android:src="@drawable/ic_cake" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="-1dp"
+                        android:fontFamily="@font/pacifico_regular"
+                        android:text="Cake delight"
+                        android:textColor="#6B4A4A"
+                        android:textSize="22sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/cartPill"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="28dp"
+                    android:background="@drawable/bg_exit_pill"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="12dp"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="cart"
+                        android:src="@drawable/ic_cart" />
+
+                    <TextView
+                        android:id="@+id/tvCartCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="0"
+                        android:textColor="#6B4A4A"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    app:layout_constraintStart_toEndOf="@+id/cartPill">
+
+                    <ImageButton
+                        android:id="@+id/btnExit"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:layout_marginTop="13dp"
+                        android:background="@android:color/transparent"
+                        android:tint="#DE1156"
+                        android:contentDescription="Exit"
+                        android:src="@android:drawable/ic_menu_close_clear_cancel"
+                        tools:layout_editor_absoluteX="327dp"
+                        tools:layout_editor_absoluteY="10dp" />
+                </LinearLayout>
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+        <!-- ✅ Scroll area تحت الـ TopBar -->
+        <ScrollView
+            android:id="@+id/scrollProducts"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:fillViewport="true"
+            android:paddingBottom="20dp"
+            app:layout_constraintTop_toBottomOf="@id/topBar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintBottom_toBottomOf="parent">
+
+            <!-- كل المحتوى اللي بدك ينسكرول -->
+            <LinearLayout
+                android:id="@+id/contentContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- ✅ العنوان اللي انمحى -->
+                <TextView
+                    android:id="@+id/tvCategoryTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Cake :"
+                    android:textSize="24sp"
+                    android:textColor="#6B4A4A"
+                    android:layout_marginTop="18dp"
+                    android:layout_marginStart="24dp"
+                    android:fontFamily="@font/pacifico_regular"/>
+
+                <!-- ✅ Product Card (الكعكة 1) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/productCard1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="8dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <ImageView
+                            android:id="@+id/chocolate"
+                            android:layout_width="wrap_content"
+                            android:layout_height="350dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="cake"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cake_chocolate" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Chocolate Cake"
+                            android:textColor="#6B4A4A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Price: 150₪"
+                            android:textColor="#8A6A6A"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnAddToCart1"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/btn_pink_filled"
+                            android:backgroundTint="@null"
+                            android:text="Add to Cart"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ✅ Product Card (الكعكة 2) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/productCard2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="8dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <ImageView
+                            android:id="@+id/strawberry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="350dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="cake"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cake_strawberry" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Strawberry Cream Cake"
+                            android:textColor="#6B4A4A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Price: 170₪"
+                            android:textColor="#8A6A6A"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnAddToCart2"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/btn_pink_filled"
+                            android:backgroundTint="@null"
+                            android:text="Add to Cart"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ✅ Product Card (الكعكة 3) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/productCard3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="8dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <ImageView
+                            android:id="@+id/pecan"
+                            android:layout_width="wrap_content"
+                            android:layout_height="350dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="cake"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cake_pecan" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Caramel Pecan Cake"
+                            android:textColor="#6B4A4A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Price: 170₪"
+                            android:textColor="#8A6A6A"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnAddToCart3"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/btn_pink_filled"
+                            android:backgroundTint="@null"
+                            android:text="Add to Cart"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ✅ Product Card (الكعكة 4) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/productCard4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="8dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <ImageView
+                            android:id="@+id/blueberry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="350dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="cake"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cake_blueberry" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Blueberry Lemon Cake"
+                            android:textColor="#6B4A4A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Price: 190₪"
+                            android:textColor="#8A6A6A"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnAddToCart4"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/btn_pink_filled"
+                            android:backgroundTint="@null"
+                            android:text="Add to Cart"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ✅ Product Card (الكعكة 5) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/productCard5"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="8dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <ImageView
+                            android:id="@+id/oreo"
+                            android:layout_width="wrap_content"
+                            android:layout_height="350dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="cake"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cake_oreo" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="Oreo Cake"
+                            android:textColor="#6B4A4A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Price: 150₪"
+                            android:textColor="#8A6A6A"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnAddToCart5"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/btn_pink_filled"
+                            android:backgroundTint="@null"
+                            android:text="Add to Cart"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+                <!-- ✅ Product Card (الكعكة 6) -->
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/productCard6"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_marginTop="14dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="8dp"
+                    app:cardUseCompatPadding="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="13dp">
+
+                        <ImageView
+                            android:id="@+id/rasbperry"
+                            android:layout_width="wrap_content"
+                            android:layout_height="350dp"
+                            android:layout_gravity="center"
+                            android:contentDescription="cake"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/cake_rasspberry" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:text="White Chocolate Raspberry Cake"
+                            android:textColor="#6B4A4A"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="Price: 190₪"
+                            android:textColor="#8A6A6A"
+                            android:textSize="14sp"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnAddToCart6"
+                            android:layout_width="match_parent"
+                            android:layout_height="48dp"
+                            android:layout_marginTop="14dp"
+                            android:background="@drawable/btn_pink_filled"
+                            android:backgroundTint="@null"
+                            android:text="Add to Cart"
+                            android:textAllCaps="false"
+                            android:textColor="#FFFFFF"
+                            android:textStyle="bold"
+                            app:backgroundTint="@null"
+                            android:fontFamily="@font/quicksand_regular"/>
+
+                    </LinearLayout>
+                </androidx.cardview.widget.CardView>
+
+            </LinearLayout>
+        </ScrollView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <!-- ===================== -->
+    <!-- Drawer (Left Menu) -->
+    <!-- ===================== -->
+    <LinearLayout
+        android:id="@+id/drawerMenu"
+        android:layout_width="280dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
+        android:background="#FFF7F7"
+        android:orientation="vertical"
+        android:paddingTop="30dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+
+
+
+        <!-- Brand -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="30dp"
+                android:layout_height="30dp"
+                android:src="@drawable/ic_cake"
+                android:contentDescription="logo"/>
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cake delight"
+                android:textSize="20sp"
+                android:textColor="#6B4A4A"
+                android:layout_marginStart="-4dp"
+                android:fontFamily="@font/pacifico_regular" />
+        </LinearLayout>
+
+
+        <!-- Categories -->
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginRight="10dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:text="Menu :"
+                android:textColor="#6B4A4A"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/rowCake"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/cake_slice"
+                android:contentDescription="logo"
+                android:layout_marginTop="5dp" />
+            <TextView
+                android:id="@+id/nav_cake"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cake"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:background="@drawable/btn_beige_soft"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="5dp"
+                />
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/rowEclair"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/eclairs"
+                android:contentDescription="logo"/>
+            <TextView
+                android:id="@+id/nav_eclair"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Eclair"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/rowDonuts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/donut"
+                android:contentDescription="logo"/>
+            <TextView
+                android:id="@+id/nav_donuts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Donuts"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:id="@+id/rowCupcake"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/cupcake"
+                android:contentDescription="logo"/>
+            <TextView
+                android:id="@+id/nav_cupcake"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cupcake"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:id="@+id/rowTarts"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/pie"
+                android:contentDescription="logo"/>
+            <TextView
+                android:id="@+id/nav_tarts"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tarts"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:id="@+id/rowCinnamon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/cinnamon_roll"
+                android:contentDescription="logo"/>
+            <TextView
+                android:id="@+id/nav_cinnamon"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Cinnamon rolls"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="4dp"/>
+        </LinearLayout>
+
+
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Contact with us :"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="-12dp"
+                android:layout_marginTop="350dp"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/gmail"
+                android:contentDescription="logo"
+                android:layout_marginTop="0dp"/>
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text=": CakeDelight@gmail.com"
+                android:textColor="#6B4A4A"
+                android:textSize="16sp"
+                android:padding="12dp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:layout_marginStart="0dp"
+                android:layout_marginTop="-16dp"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+</androidx.drawerlayout.widget.DrawerLayout>

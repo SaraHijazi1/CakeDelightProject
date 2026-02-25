@@ -1,0 +1,156 @@
+package com.example.cakedelightproject;
+
+import android.content.Intent;
+import android.content.SharedPreferences;
+import android.os.Bundle;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.widget.AppCompatButton;
+import androidx.core.view.GravityCompat;
+import androidx.drawerlayout.widget.DrawerLayout;
+
+import android.view.View;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+public class CupcakeActivity extends AppCompatActivity {
+
+    private DrawerLayout drawerLayout;
+    private TextView tvCartCount;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_cupcake);
+
+        findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
+
+        drawerLayout = findViewById(R.id.drawerLayout);
+        tvCartCount = findViewById(R.id.tvCartCount);
+        DrawerLayout drawerLayout = findViewById(R.id.drawerLayout);
+
+        AppCompatButton btnMenu = findViewById(R.id.btnMenu);
+
+        TextView navCake = findViewById(R.id.nav_cake);
+        TextView navEclair = findViewById(R.id.nav_eclair);
+        TextView navDonuts = findViewById(R.id.nav_donuts);
+        TextView navCupcake = findViewById(R.id.nav_cupcake);
+        TextView navTarts = findViewById(R.id.nav_tarts);
+        TextView navCinnamon = findViewById(R.id.nav_cinnamon);
+
+
+        navCake.setOnClickListener(v -> {
+            startActivity(new Intent(this, MainActivity.class));
+            finish();
+            drawerLayout.closeDrawer(GravityCompat.START);
+        });
+
+        navEclair.setOnClickListener(v -> {
+            startActivity(new Intent(this, EclairActivity.class));
+            drawerLayout.closeDrawer(GravityCompat.START);
+            finish();
+        });
+
+        navDonuts.setOnClickListener(v -> {
+            startActivity(new Intent(this, DonutsActivity.class));
+            drawerLayout.closeDrawer(GravityCompat.START);
+            finish();
+        });
+
+        navCupcake.setOnClickListener(v -> {
+            startActivity(new Intent(this, CupcakeActivity.class));
+            drawerLayout.closeDrawer(GravityCompat.START);
+            finish();
+        });
+
+        navTarts.setOnClickListener(v -> {
+            startActivity(new Intent(this, TartsActivity.class));
+            drawerLayout.closeDrawer(GravityCompat.START);
+            finish();
+        });
+
+        navCinnamon.setOnClickListener(v -> {
+            startActivity(new Intent(this, CinnamonActivity.class));
+            drawerLayout.closeDrawer(GravityCompat.START);
+            finish();
+        });
+
+
+        updateCartCount();
+
+        // فتح المنيو
+        findViewById(R.id.btnMenu).setOnClickListener(v ->
+                drawerLayout.openDrawer(GravityCompat.START)
+        );
+
+
+
+        // فتح صفحة السلة
+        findViewById(R.id.cartPill).setOnClickListener(v -> {
+            Intent intent = new Intent(CupcakeActivity.this, ShoppingCartActivity.class);
+            startActivity(intent);
+        });
+
+        // Listener واحد لكل أزرار AddToCart
+        android.view.View.OnClickListener addToCartListener = v -> {
+            if (!isLoggedIn()) {
+                showLoginRequiredDialog();
+                return;
+            }
+
+            int id = v.getId();
+
+            if (id == R.id.btnAddToCart1) CartManager.addItem("Lemon Cupcake", 11);
+            else if (id == R.id.btnAddToCart2) CartManager.addItem("Strawberry Cupcake", 12);
+            else if (id == R.id.btnAddToCart3) CartManager.addItem("Nutella Cupcake", 13);
+            else if (id == R.id.btnAddToCart4) CartManager.addItem("Vanilla Cupcake", 10);
+            else if (id == R.id.btnAddToCart5) CartManager.addItem("Oreo Cupcake", 13);
+            else if (id == R.id.btnAddToCart6) CartManager.addItem("Vanilla Pistachio Cupcake", 15);
+
+            updateCartCount();
+        };
+
+        // اربطي الأزرار
+        findViewById(R.id.btnAddToCart1).setOnClickListener(addToCartListener);
+        findViewById(R.id.btnAddToCart2).setOnClickListener(addToCartListener);
+        findViewById(R.id.btnAddToCart3).setOnClickListener(addToCartListener);
+        findViewById(R.id.btnAddToCart4).setOnClickListener(addToCartListener);
+        findViewById(R.id.btnAddToCart5).setOnClickListener(addToCartListener);
+        findViewById(R.id.btnAddToCart6).setOnClickListener(addToCartListener);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateCartCount();
+    }
+
+    private void updateCartCount() {
+        tvCartCount.setText(String.valueOf(CartManager.getCount()));
+    }
+
+    private boolean isLoggedIn() {
+        SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        return sp.getBoolean("isLoggedIn", false);
+    }
+
+    private void showLoginRequiredDialog() {
+
+        android.app.Dialog dialog = new android.app.Dialog(this);
+        dialog.setContentView(R.layout.dialog_login_required);
+
+        dialog.getWindow().setBackgroundDrawable(
+                new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+        );
+
+        dialog.findViewById(R.id.btnCancelDialog).setOnClickListener(v -> dialog.dismiss());
+
+        dialog.findViewById(R.id.btnOkDialog).setOnClickListener(v -> {
+            dialog.dismiss();
+            startActivity(new Intent(CupcakeActivity.this, LoginSignupActivity.class));
+        });
+
+        dialog.show();
+    }
+}
