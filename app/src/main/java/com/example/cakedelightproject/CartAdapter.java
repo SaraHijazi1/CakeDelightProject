@@ -48,7 +48,7 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.VH> {
                 notifyItemRemoved(pos);
                 notifyItemRangeChanged(pos, items.size());
 
-                if (listener != null) listener.onCartChanged(); // ✅ حدث التوتال
+                if (listener != null) listener.onCartChanged(); //  حدث التوتال
             }
         });
     }

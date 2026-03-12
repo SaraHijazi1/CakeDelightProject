@@ -6,7 +6,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_cake">
 
-    <!-- Top brand row -->
+    <!-- Top row -->
     <LinearLayout
         android:id="@+id/brandRow"
         android:layout_width="wrap_content"

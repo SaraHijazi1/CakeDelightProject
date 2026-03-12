@@ -121,7 +121,6 @@
 
     <!-- Main form card -->
 
-    <!-- Note card -->
 
     <androidx.cardview.widget.CardView
         android:id="@+id/formCard"

@@ -75,7 +75,7 @@ public class PaymentActivity extends AppCompatActivity {
                 return;
             }
 
-            // (اختياري) فحص رقم الهاتف أرقام فقط وطوله مناسب
+            //  فحص رقم الهاتف أرقام فقط وطوله مناسب
             if (!phone.matches("\\d{9,12}")) {
                 etPhone.setError("Enter valid phone number");
                 etPhone.requestFocus();

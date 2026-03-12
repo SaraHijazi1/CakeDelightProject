@@ -137,7 +137,7 @@
                 android:gravity="center"
                 android:layout_marginBottom="14dp"/>
 
-            <!-- Card Image (زي البطاقة) -->
+            <!-- Card Image -->
             <ImageView
                 android:id="@+id/imgCard"
                 android:layout_width="wrap_content"
@@ -219,7 +219,7 @@
                 android:textColor="#FFFFFF"
                 android:background="@drawable/btn_pink_filled"/>
 
-            <!-- Go back تحت Pay -->
+            <!-- Go back  -->
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/btnGoBack"
                 android:layout_width="match_parent"

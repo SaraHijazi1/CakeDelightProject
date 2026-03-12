@@ -7,16 +7,13 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent">
 
-    <!-- ===================== -->
-    <!-- Main Content (Right) -->
-    <!-- ===================== -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/mainContent"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:background="@drawable/bg_cake">
 
-        <!-- Top Bar (ثابت فوق) -->
+        <!-- Top Bar  -->
         <androidx.cardview.widget.CardView
             android:id="@+id/topBar"
             android:layout_width="0dp"
@@ -50,7 +47,6 @@
                     android:fontFamily="@font/quicksand_regular"
                     android:textStyle="bold" />
 
-                <!-- Brand (center) -->
 
                 <!-- Cart (right) -->
                 <LinearLayout
@@ -135,7 +131,6 @@
 
         </androidx.cardview.widget.CardView>
 
-        <!-- ✅ Scroll area تحت الـ TopBar -->
         <ScrollView
             android:id="@+id/scrollProducts"
             android:layout_width="0dp"
@@ -147,14 +142,13 @@
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintBottom_toBottomOf="parent">
 
-            <!-- كل المحتوى اللي بدك ينسكرول -->
             <LinearLayout
                 android:id="@+id/contentContainer"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- ✅ العنوان اللي انمحى -->
+                <!-- العنوان  -->
                 <TextView
                     android:id="@+id/tvCategoryTitle"
                     android:layout_width="wrap_content"
@@ -166,7 +160,7 @@
                     android:layout_marginStart="24dp"
                     android:fontFamily="@font/pacifico_regular"/>
 
-                <!-- ✅ Product Card (الكعكة 1) -->
+                <!--  Product Card (الكعكة 1) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/productCard1"
                     android:layout_width="match_parent"
@@ -229,7 +223,7 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- ✅ Product Card (الكعكة 2) -->
+                <!--  Product Card (الكعكة 2) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/productCard2"
                     android:layout_width="match_parent"
@@ -292,7 +286,7 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- ✅ Product Card (الكعكة 3) -->
+                <!-- Product Card (الكعكة 3) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/productCard3"
                     android:layout_width="match_parent"
@@ -355,7 +349,7 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- ✅ Product Card (الكعكة 4) -->
+                <!--  Product Card (الكعكة 4) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/productCard4"
                     android:layout_width="match_parent"
@@ -418,7 +412,7 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- ✅ Product Card (الكعكة 5) -->
+                <!--  Product Card (الكعكة 5) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/productCard5"
                     android:layout_width="match_parent"
@@ -481,7 +475,7 @@
                     </LinearLayout>
                 </androidx.cardview.widget.CardView>
 
-                <!-- ✅ Product Card (الكعكة 6) -->
+                <!--  Product Card (الكعكة 6) -->
                 <androidx.cardview.widget.CardView
                     android:id="@+id/productCard6"
                     android:layout_width="match_parent"
@@ -548,9 +542,7 @@
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-    <!-- ===================== -->
-    <!-- Drawer (Left Menu) -->
-    <!-- ===================== -->
+    <!--  (Left Menu) -->
     <LinearLayout
         android:id="@+id/drawerMenu"
         android:layout_width="280dp"

@@ -86,7 +86,6 @@ public class TartsActivity extends AppCompatActivity {
             startActivity(intent);
         });
 
-        // Listener واحد لكل أزرار AddToCart
         android.view.View.OnClickListener addToCartListener = v -> {
             if (!isLoggedIn()) {
                 showLoginRequiredDialog();
@@ -105,7 +104,7 @@ public class TartsActivity extends AppCompatActivity {
             updateCartCount();
         };
 
-        // اربطي الأزرار
+        // ربط الأزرار
         findViewById(R.id.btnAddToCart1).setOnClickListener(addToCartListener);
         findViewById(R.id.btnAddToCart2).setOnClickListener(addToCartListener);
         findViewById(R.id.btnAddToCart3).setOnClickListener(addToCartListener);

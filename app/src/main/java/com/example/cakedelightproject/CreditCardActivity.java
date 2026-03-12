@@ -65,6 +65,7 @@ public class CreditCardActivity extends AppCompatActivity {
             finish();
         });
     }
+
     @Override
     protected void onResume() {
         super.onResume();
