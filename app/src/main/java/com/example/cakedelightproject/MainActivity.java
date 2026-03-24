@@ -3,17 +3,15 @@ package com.example.cakedelightproject;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Bundle;
+import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
+import android.widget.TextView;
+import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
-
-import android.view.View;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import android.widget.Toast;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -25,11 +23,16 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
+        CartManager.init(this);
+        SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        if (!sp.getBoolean("isLoggedIn", false)) {
+            CartManager.setGuestMode();
+        }
+
         findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
 
         drawerLayout = findViewById(R.id.drawerLayout);
         tvCartCount = findViewById(R.id.tvCartCount);
-        DrawerLayout drawerLayout = findViewById(R.id.drawerLayout);
 
         AppCompatButton btnMenu = findViewById(R.id.btnMenu);
 
@@ -39,7 +42,6 @@ public class MainActivity extends AppCompatActivity {
         TextView navCupcake = findViewById(R.id.nav_cupcake);
         TextView navTarts = findViewById(R.id.nav_tarts);
         TextView navCinnamon = findViewById(R.id.nav_cinnamon);
-
 
         navCake.setOnClickListener(v -> {
             startActivity(new Intent(this, MainActivity.class));
@@ -77,24 +79,16 @@ public class MainActivity extends AppCompatActivity {
             finish();
         });
 
-
-
         updateCartCount();
 
-        // فتح المنيو
-        findViewById(R.id.btnMenu).setOnClickListener(v ->
-                drawerLayout.openDrawer(GravityCompat.START)
-        );
+        btnMenu.setOnClickListener(v -> drawerLayout.openDrawer(GravityCompat.START));
 
-
-
-        // فتح صفحة السلة
         findViewById(R.id.cartPill).setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, ShoppingCartActivity.class);
             startActivity(intent);
         });
 
-        android.view.View.OnClickListener addToCartListener = v -> {
+        View.OnClickListener addToCartListener = v -> {
             if (!isLoggedIn()) {
                 showLoginRequiredDialog();
                 return;
@@ -102,17 +96,25 @@ public class MainActivity extends AppCompatActivity {
 
             int id = v.getId();
 
-            if (id == R.id.btnAddToCart1) CartManager.addItem("Chocolate Cake", 150);
-            else if (id == R.id.btnAddToCart2) CartManager.addItem("Strawberry Cream Cake", 170);
-            else if (id == R.id.btnAddToCart3) CartManager.addItem("Caramel Pecan Cake", 170);
-            else if (id == R.id.btnAddToCart4) CartManager.addItem("Blueberry Lemon Cake", 190);
-            else if (id == R.id.btnAddToCart5) CartManager.addItem("Oreo Cake", 150);
-            else if (id == R.id.btnAddToCart6) CartManager.addItem("White Chocolate Raspberry Cake", 190);
+            if (id == R.id.btnAddToCart1) {
+                CartManager.addItem("Chocolate Cake", 150);
+            } else if (id == R.id.btnAddToCart2) {
+                CartManager.addItem("Strawberry Cream Cake", 170);
+            } else if (id == R.id.btnAddToCart3) {
+                CartManager.addItem("Caramel Pecan Cake", 170);
+            } else if (id == R.id.btnAddToCart4) {
+                CartManager.addItem("Blueberry Lemon Cake", 190);
+            } else if (id == R.id.btnAddToCart5) {
+                CartManager.addItem("Oreo Cake", 150);
+            } else if (id == R.id.btnAddToCart6) {
+                CartManager.addItem("White Chocolate Raspberry Cake", 190);
+            }
 
+            animateAddToCart(v);
             updateCartCount();
+            Toast.makeText(this, "Added to cart 🛒", Toast.LENGTH_SHORT).show();
         };
 
-        // ربط الأزرار
         findViewById(R.id.btnAddToCart1).setOnClickListener(addToCartListener);
         findViewById(R.id.btnAddToCart2).setOnClickListener(addToCartListener);
         findViewById(R.id.btnAddToCart3).setOnClickListener(addToCartListener);
@@ -124,11 +126,29 @@ public class MainActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);
+        if (!sp.getBoolean("isLoggedIn", false)) {
+            CartManager.setGuestMode();
+        }
         updateCartCount();
     }
 
     private void updateCartCount() {
         tvCartCount.setText(String.valueOf(CartManager.getCount()));
+    }
+
+    private void animateAddToCart(View view) {
+        view.animate()
+                .scaleX(0.9f)
+                .scaleY(0.9f)
+                .setDuration(120)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .withEndAction(() -> view.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(120)
+                        .start())
+                .start();
     }
 
     private boolean isLoggedIn() {
@@ -137,10 +157,8 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void showLoginRequiredDialog() {
-
         android.app.Dialog dialog = new android.app.Dialog(this);
         dialog.setContentView(R.layout.dialog_login_required);
-
         dialog.getWindow().setBackgroundDrawable(
                 new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
         );

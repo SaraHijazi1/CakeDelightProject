@@ -150,17 +150,18 @@
                     android:layout_height="wrap_content"
                     android:nestedScrollingEnabled="false"/>
 
+
                 <!-- Empty message -->
                 <TextView
                     android:id="@+id/tvEmptyCart"
-                    android:layout_width="match_parent"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Your cart is empty."
-                    android:textColor="#8A6A6A"
-                    android:textSize="16sp"
-                    android:gravity="center"
-                    android:paddingTop="20dp"
-                    android:visibility="gone"/>
+                    android:text="Your cart is empty"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="20dp" />
 
                 <!-- Total row -->
                 <androidx.constraintlayout.widget.ConstraintLayout

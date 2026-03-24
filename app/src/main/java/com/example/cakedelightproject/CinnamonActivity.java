@@ -9,7 +9,10 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.TextView;
+import android.widget.Toast;
 
 public class CinnamonActivity extends AppCompatActivity {
 
@@ -20,6 +23,8 @@ public class CinnamonActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cinnamon);
+
+        CartManager.init(this);
 
         findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
 
@@ -96,6 +101,8 @@ public class CinnamonActivity extends AppCompatActivity {
             else if (id == R.id.btnAddToCart2) CartManager.addItem("Classic Cinnamon Roll", 30);
             else if (id == R.id.btnAddToCart3) CartManager.addItem("Chocolate Cinnamon Roll", 34);
 
+            animateAddToCart(v);
+            Toast.makeText(this, "Added to cart 🛒", Toast.LENGTH_SHORT).show();
 
             updateCartCount();
         };
@@ -140,5 +147,17 @@ public class CinnamonActivity extends AppCompatActivity {
         dialog.show();
     }
 
-
+    private void animateAddToCart(View view) {
+        view.animate()
+                .scaleX(0.9f)
+                .scaleY(0.9f)
+                .setDuration(120)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .withEndAction(() -> view.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(120)
+                        .start())
+                .start();
+    }
 }

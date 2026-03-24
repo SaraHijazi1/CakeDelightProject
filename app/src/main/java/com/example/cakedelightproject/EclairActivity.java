@@ -10,7 +10,10 @@ import androidx.appcompat.widget.AppCompatButton;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
+import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.TextView;
+import android.widget.Toast;
 
 public class EclairActivity extends AppCompatActivity {
 
@@ -21,6 +24,8 @@ public class EclairActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_eclair);
+
+        CartManager.init(this);
 
         findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
 
@@ -106,6 +111,8 @@ public class EclairActivity extends AppCompatActivity {
             else if (id == R.id.btnAddToCart8) CartManager.addItem("Tropical Mango Eclair", 17);
             else if (id == R.id.btnAddToCart9) CartManager.addItem("Peanut Butter Chocolate Eclair", 18);
 
+            animateAddToCart(v);
+            Toast.makeText(this, "Added to cart 🛒", Toast.LENGTH_SHORT).show();
 
             updateCartCount();
         };
@@ -155,5 +162,19 @@ public class EclairActivity extends AppCompatActivity {
         });
 
         dialog.show();
+    }
+
+    private void animateAddToCart(View view) {
+        view.animate()
+                .scaleX(0.9f)
+                .scaleY(0.9f)
+                .setDuration(120)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .withEndAction(() -> view.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(120)
+                        .start())
+                .start();
     }
 }

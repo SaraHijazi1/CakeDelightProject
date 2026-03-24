@@ -11,8 +11,10 @@ import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
 import android.view.View;
+import android.view.animation.AccelerateDecelerateInterpolator;
 import android.widget.LinearLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 public class DonutsActivity extends AppCompatActivity {
 
@@ -23,6 +25,8 @@ public class DonutsActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_donuts);
+
+        CartManager.init(this);
 
         findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
 
@@ -104,6 +108,8 @@ public class DonutsActivity extends AppCompatActivity {
             else if (id == R.id.btnAddToCart5) CartManager.addItem("Peanut Butter Pretzel Donut", 11);
             else if (id == R.id.btnAddToCart6) CartManager.addItem("Rose White Chocolate Donut", 10);
 
+            animateAddToCart(v);
+            Toast.makeText(this, "Added to cart 🛒", Toast.LENGTH_SHORT).show();
             updateCartCount();
         };
 
@@ -127,32 +133,32 @@ public class DonutsActivity extends AppCompatActivity {
 
 
         navEclair.setOnClickListener(v -> {
-                startActivity(new Intent(this, EclairActivity.class));
-                finish();
+            startActivity(new Intent(this, EclairActivity.class));
+            finish();
             drawerLayout.closeDrawer(GravityCompat.START);
         });
 
         navDonuts.setOnClickListener(v -> {
-                startActivity(new Intent(this, DonutsActivity.class));
-                finish();
+            startActivity(new Intent(this, DonutsActivity.class));
+            finish();
             drawerLayout.closeDrawer(GravityCompat.START);
         });
 
         navCupcake.setOnClickListener(v -> {
-                startActivity(new Intent(this, CupcakeActivity.class));
-                finish();
+            startActivity(new Intent(this, CupcakeActivity.class));
+            finish();
             drawerLayout.closeDrawer(GravityCompat.START);
         });
 
         navTarts.setOnClickListener(v -> {
-                startActivity(new Intent(this, TartsActivity.class));
-                finish();
+            startActivity(new Intent(this, TartsActivity.class));
+            finish();
             drawerLayout.closeDrawer(GravityCompat.START);
         });
 
         navCinnamon.setOnClickListener(v -> {
-                startActivity(new Intent(this, CinnamonActivity.class));
-                finish();
+            startActivity(new Intent(this, CinnamonActivity.class));
+            finish();
             drawerLayout.closeDrawer(GravityCompat.START);
         });
     }
@@ -190,5 +196,19 @@ public class DonutsActivity extends AppCompatActivity {
         });
 
         dialog.show();
+    }
+
+    private void animateAddToCart(View view) {
+        view.animate()
+                .scaleX(0.9f)
+                .scaleY(0.9f)
+                .setDuration(120)
+                .setInterpolator(new AccelerateDecelerateInterpolator())
+                .withEndAction(() -> view.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(120)
+                        .start())
+                .start();
     }
 }

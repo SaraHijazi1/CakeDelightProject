@@ -25,10 +25,13 @@ public class LoginSignupActivity extends AppCompatActivity {
         etPhone = findViewById(R.id.etPhone);
         etPassword = findViewById(R.id.etPassword);
 
+        CartManager.init(this);
+        CartManager.setGuestMode();
 
         // Go Back
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() {
-            @Override public void onClick(View v) {
+            @Override
+            public void onClick(View v) {
                 finish();
             }
         });
@@ -47,14 +50,20 @@ public class LoginSignupActivity extends AppCompatActivity {
                     return;
                 }
 
-                if (!phone.matches("\\d{9,12}") || phone.length() !=10 ) {
+                if (!phone.matches("\\d{9,12}") || phone.length() != 10) {
                     etPhone.setError("Enter valid phone number");
                     etPhone.requestFocus();
                     return;
                 }
 
                 SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);
-                sp.edit().putBoolean("isLoggedIn", true).apply();
+                sp.edit()
+                        .putBoolean("isLoggedIn", true)
+                        .putString("currentUserPhone", phone)
+                        .apply();
+
+                CartManager.init(LoginSignupActivity.this);
+                CartManager.loadSavedCartForLoggedInUser();
 
                 Intent intent = new Intent(LoginSignupActivity.this, MainActivity.class);
                 startActivity(intent);
@@ -62,5 +71,4 @@ public class LoginSignupActivity extends AppCompatActivity {
             }
         });
     }
-
 }
