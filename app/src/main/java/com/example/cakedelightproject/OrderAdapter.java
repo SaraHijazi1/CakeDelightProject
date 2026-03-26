@@ -38,8 +38,10 @@ public class OrderAdapter extends RecyclerView.Adapter<OrderAdapter.OrderViewHol
         holder.tvOrderPayment.setText("Payment: " + order.paymentMethod);
         holder.tvOrderDelivery.setText("Delivery: " + order.deliveryMethod);
 
-        String date = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault())
-                .format(new Date(order.timestamp));
+        SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy HH:mm", Locale.getDefault());
+        sdf.setTimeZone(java.util.TimeZone.getTimeZone("Asia/Jerusalem"));
+
+        String date = sdf.format(new Date(order.timestamp));
         holder.tvOrderTime.setText("Time: " + date);
     }
 

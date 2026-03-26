@@ -71,31 +71,57 @@ public class CreditCardActivity extends AppCompatActivity {
         findViewById(R.id.btnGoBack).setOnClickListener(v -> finish());
 
         findViewById(R.id.btnPayNow).setOnClickListener(v -> {
+
             String cardNumber = etCardNumber.getText().toString().trim();
             String name = etCardName.getText().toString().trim();
             String expiry = etExpiry.getText().toString().trim();
             String cvv = etCvv.getText().toString().trim();
 
+            // 🔥 امسحي الأخطاء القديمة
+            etCardNumber.setError(null);
+            etCardName.setError(null);
+            etExpiry.setError(null);
+            etCvv.setError(null);
 
-            if (cardNumber.isEmpty() || name.isEmpty() || expiry.isEmpty() || cvv.isEmpty()) {
-                Toast.makeText(this, "Please fill card details", Toast.LENGTH_SHORT).show();
-                return;
-            }
-
-            if (cardNumber.length() != 16) {
-                etCardNumber.setError("Card number must be 16 digits");
+            // 🔴 الفحص الصحيح
+            if (cardNumber.isEmpty()) {
+                etCardNumber.setError("Required");
                 etCardNumber.requestFocus();
                 return;
             }
 
-            if (!expiry.matches("(0[1-9]|1[0-2])/[0-9]{2}")) {
-                etExpiry.setError("Use format MM/YY");
+            if (cardNumber.length() != 16) {
+                etCardNumber.setError("Must be 16 digits");
+                etCardNumber.requestFocus();
+                return;
+            }
+
+            if (name.isEmpty()) {
+                etCardName.setError("Required");
+                etCardName.requestFocus();
+                return;
+            }
+
+            if (expiry.isEmpty()) {
+                etExpiry.setError("Required");
                 etExpiry.requestFocus();
                 return;
             }
 
+            if (!expiry.matches("(0[1-9]|1[0-2])/[0-9]{2}")) {
+                etExpiry.setError("MM/YY");
+                etExpiry.requestFocus();
+                return;
+            }
+
+            if (cvv.isEmpty()) {
+                etCvv.setError("Required");
+                etCvv.requestFocus();
+                return;
+            }
+
             if (cvv.length() != 3) {
-                etCvv.setError("CVV must be 3 digits");
+                etCvv.setError("3 digits");
                 etCvv.requestFocus();
                 return;
             }
@@ -110,7 +136,7 @@ public class CreditCardActivity extends AppCompatActivity {
             btnCancelOrder.setVisibility(View.VISIBLE);
             btnModify.setVisibility(View.VISIBLE);
 
-            Toast.makeText(this, "You can cancel or edit your order0 in 10 seconds ⏳", Toast.LENGTH_LONG).show();
+            Toast.makeText(this, "You can cancel or edit your order in 10 seconds ⏳", Toast.LENGTH_LONG).show();
             startCountdown();
         });
 
@@ -212,9 +238,10 @@ public class CreditCardActivity extends AppCompatActivity {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
                     "Cake Delight Orders",
-                    NotificationManager.IMPORTANCE_DEFAULT
+                    NotificationManager.IMPORTANCE_HIGH
             );
             channel.setDescription("Order confirmation notifications");
+            channel.enableVibration(true);
 
             NotificationManager manager = getSystemService(NotificationManager.class);
             if (manager != null) {
@@ -234,12 +261,14 @@ public class CreditCardActivity extends AppCompatActivity {
 
         NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
                 .setSmallIcon(R.mipmap.ic_launcher)
-                .setContentTitle("Payment Confirmed 💳")
-                .setContentText("Cake Delight received your card payment")
+                .setContentTitle("Order Confirmed 🍰")
+                .setContentText("Cake Delight is preparing your order")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true);
+                .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+                .setAutoCancel(true)
+                .setDefaults(NotificationCompat.DEFAULT_ALL);
 
-        NotificationManagerCompat.from(this).notify(2, builder.build());
+        NotificationManagerCompat.from(this).notify(1, builder.build());
     }
 
     @Override

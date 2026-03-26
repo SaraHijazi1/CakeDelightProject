@@ -254,9 +254,10 @@ public class PaymentActivity extends AppCompatActivity {
             NotificationChannel channel = new NotificationChannel(
                     CHANNEL_ID,
                     "Cake Delight Orders",
-                    NotificationManager.IMPORTANCE_DEFAULT
+                    NotificationManager.IMPORTANCE_HIGH
             );
             channel.setDescription("Order confirmation notifications");
+            channel.enableVibration(true);
 
             NotificationManager manager = getSystemService(NotificationManager.class);
             if (manager != null) {
@@ -279,7 +280,9 @@ public class PaymentActivity extends AppCompatActivity {
                 .setContentTitle("Order Confirmed 🍰")
                 .setContentText("Cake Delight is preparing your order")
                 .setPriority(NotificationCompat.PRIORITY_HIGH)
-                .setAutoCancel(true);
+                .setCategory(NotificationCompat.CATEGORY_MESSAGE)
+                .setAutoCancel(true)
+                .setDefaults(NotificationCompat.DEFAULT_ALL);
 
         NotificationManagerCompat.from(this).notify(1, builder.build());
     }
