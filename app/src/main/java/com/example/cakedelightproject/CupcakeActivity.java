@@ -175,6 +175,7 @@ public class CupcakeActivity extends AppCompatActivity {
         });
 
         dialog.show();
+
     }
     private void showDialogOrders() {
         android.app.Dialog dialog = new android.app.Dialog(this);

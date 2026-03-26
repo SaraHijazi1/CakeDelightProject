@@ -6,6 +6,7 @@ import androidx.room.PrimaryKey;
 @Entity(tableName = "orders")
 public class OrderEntity {
 
+
     @PrimaryKey(autoGenerate = true)
     public int id;
 

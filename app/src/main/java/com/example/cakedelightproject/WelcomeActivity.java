@@ -17,6 +17,7 @@ public class WelcomeActivity extends AppCompatActivity {
         findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
 
 
+
         // Login
         findViewById(R.id.btnLogin).setOnClickListener(v -> {
             Intent intent = new Intent(WelcomeActivity.this, LoginSignupActivity.class);

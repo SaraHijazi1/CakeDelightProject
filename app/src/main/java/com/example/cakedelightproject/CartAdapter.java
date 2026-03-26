@@ -51,6 +51,7 @@ public class CartAdapter extends RecyclerView.Adapter<CartAdapter.VH> {
                 if (listener != null) listener.onCartChanged(); //  حدث التوتال
             }
         });
+
     }
 
     @Override

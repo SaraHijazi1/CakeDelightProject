@@ -178,6 +178,7 @@ public class EclairActivity extends AppCompatActivity {
             startActivity(new Intent(EclairActivity.this, LoginSignupActivity.class));
         });
 
+
         dialog.show();
     }
     private void showDialogOrders() {

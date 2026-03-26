@@ -171,6 +171,7 @@ public class TartsActivity extends AppCompatActivity {
         dialog.show();
     }
 
+
     private void showDialogOrders() {
         android.app.Dialog dialog = new android.app.Dialog(this);
         dialog.setContentView(R.layout.dialog_orders);

@@ -54,6 +54,7 @@ public class LoginSignupActivity extends AppCompatActivity {
                     return;
                 }
 
+
                 String userKey = name + "_" + phone + "_" + pass;
 
                 SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);

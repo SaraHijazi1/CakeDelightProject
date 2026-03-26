@@ -36,6 +36,7 @@
                 android:textColor="#6B4A4A"
                 android:layout_marginStart="10dp" />
 
+
             <TextView
                 android:id="@+id/tvOrderStatus"
                 android:layout_width="wrap_content"

@@ -161,6 +161,7 @@ public class CinnamonActivity extends AppCompatActivity {
             startActivity(new Intent(CinnamonActivity.this, LoginSignupActivity.class));
         });
 
+
         dialog.show();
     }
     private void showDialogOrders() {

@@ -7,6 +7,7 @@ public class CartItem {
     public String name;
     public int price;
 
+
     public CartItem(String name, int price) {
         this.name = name;
         this.price = price;

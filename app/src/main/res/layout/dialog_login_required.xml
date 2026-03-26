@@ -7,6 +7,7 @@
     android:orientation="vertical"
     android:padding="18dp">
 
+
     <androidx.cardview.widget.CardView
         android:layout_width="320dp"
         android:layout_height="wrap_content"

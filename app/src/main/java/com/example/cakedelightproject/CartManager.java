@@ -121,6 +121,7 @@ public class CartManager {
         }
     }
 
+
     private static void loadCart() {
         if (appContext == null) return;
 

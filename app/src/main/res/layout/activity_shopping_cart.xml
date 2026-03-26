@@ -6,6 +6,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:background="@drawable/bg_cake">
 
+
     <!-- Top row -->
     <androidx.cardview.widget.CardView
         android:id="@+id/topBarCart"

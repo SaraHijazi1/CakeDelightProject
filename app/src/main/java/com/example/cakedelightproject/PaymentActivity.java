@@ -128,6 +128,7 @@ public class PaymentActivity extends AppCompatActivity {
                     return;
                 }
 
+
                 Intent intent = new Intent(PaymentActivity.this, CreditCardActivity.class);
                 intent.putExtra("deliveryMethod", selectedWay);
                 startActivity(intent);

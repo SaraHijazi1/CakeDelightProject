@@ -29,6 +29,7 @@ public class ShoppingCartActivity extends AppCompatActivity {
             CartManager.setGuestMode();
         }
 
+
         findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
 
         findViewById(R.id.btnContinuePayment).setOnClickListener(v ->
