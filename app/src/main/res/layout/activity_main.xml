@@ -28,6 +28,7 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintEnd_toEndOf="parent">
 
+
             <androidx.constraintlayout.widget.ConstraintLayout
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
@@ -47,6 +48,7 @@
                     app:layout_constraintBottom_toBottomOf="parent"
                     android:fontFamily="@font/quicksand_regular"
                     android:textStyle="bold" />
+
 
 
                 <!-- Cart (right) -->
@@ -763,12 +765,36 @@
                 android:layout_marginStart="4dp"/>
         </LinearLayout>
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="280dp">
 
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:src="@drawable/orders"
+                android:contentDescription="logo"
+                android:layout_marginTop="18dp"/>
+
+            <TextView
+                android:id="@+id/nav_orders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="My Orders"
+                android:textSize="16sp"
+                android:fontFamily="@font/quicksand_regular"
+                android:textStyle="bold"
+                android:textColor="#6B4A4A"
+                android:padding="16dp" />
+        </LinearLayout>
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal">
+
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -779,7 +805,7 @@
                 android:fontFamily="@font/quicksand_regular"
                 android:textStyle="bold"
                 android:layout_marginStart="-12dp"
-                android:layout_marginTop="350dp"/>
+                />
         </LinearLayout>
 
         <LinearLayout

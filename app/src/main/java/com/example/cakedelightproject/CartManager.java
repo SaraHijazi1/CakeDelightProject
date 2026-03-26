@@ -87,17 +87,17 @@ public class CartManager {
         return sp.getBoolean("isLoggedIn", false);
     }
 
-    private static String getCurrentUserPhone() {
+    private static String getCurrentUserKey() {
         if (appContext == null) return null;
 
         SharedPreferences sp = appContext.getSharedPreferences("app_prefs", Context.MODE_PRIVATE);
-        return sp.getString("currentUserPhone", null);
+        return sp.getString("currentUserKey", null);
     }
 
     private static String getCartKey() {
-        String phone = getCurrentUserPhone();
-        if (phone == null || phone.isEmpty()) return null;
-        return KEY_CART_PREFIX + phone;
+        String userKey = getCurrentUserKey();
+        if (userKey == null || userKey.isEmpty()) return null;
+        return KEY_CART_PREFIX + userKey;
     }
 
     private static void saveCart() {

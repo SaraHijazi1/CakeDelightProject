@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "872677042616",
+    "project_id": "cakedelight5",
+    "storage_bucket": "cakedelight5.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:872677042616:android:ba079790e13520b211074d",
+        "android_client_info": {
+          "package_name": "com.example.cakedelightproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCLU7OVl-NQETzXsbEBSWVcn4nxjPxJuGQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

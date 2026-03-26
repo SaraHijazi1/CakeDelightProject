@@ -28,7 +28,6 @@ public class LoginSignupActivity extends AppCompatActivity {
         CartManager.init(this);
         CartManager.setGuestMode();
 
-        // Go Back
         findViewById(R.id.btnBack).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -36,7 +35,6 @@ public class LoginSignupActivity extends AppCompatActivity {
             }
         });
 
-        // Check
         findViewById(R.id.btnCheck).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -56,10 +54,14 @@ public class LoginSignupActivity extends AppCompatActivity {
                     return;
                 }
 
+                String userKey = name + "_" + phone + "_" + pass;
+
                 SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);
                 sp.edit()
                         .putBoolean("isLoggedIn", true)
                         .putString("currentUserPhone", phone)
+                        .putString("currentUserKey", userKey)
+                        .putString("currentUsername", name)
                         .apply();
 
                 CartManager.init(LoginSignupActivity.this);

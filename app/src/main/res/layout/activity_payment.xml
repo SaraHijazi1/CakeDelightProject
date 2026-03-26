@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:tools="http://schemas.android.com/tools"
     android:background="@drawable/bg_cake">
 
     <!-- Top Bar -->
@@ -49,8 +48,6 @@
                 app:layout_constraintBottom_toBottomOf="parent"
                 android:fontFamily="@font/pacifico_regular" />
 
-
-            <!-- Cart pill -->
             <LinearLayout
                 android:id="@+id/cartPill"
                 android:layout_width="wrap_content"
@@ -95,9 +92,7 @@
                     android:background="@android:color/transparent"
                     android:tint="#DE1156"
                     android:contentDescription="Exit"
-                    android:src="@android:drawable/ic_menu_close_clear_cancel"
-                    tools:layout_editor_absoluteX="327dp"
-                    tools:layout_editor_absoluteY="10dp" />
+                    android:src="@android:drawable/ic_menu_close_clear_cancel" />
             </LinearLayout>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
@@ -118,10 +113,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:fontFamily="@font/quicksand_regular"/>
 
-
     <!-- Main form card -->
-
-
     <androidx.cardview.widget.CardView
         android:id="@+id/formCard"
         android:layout_width="0dp"
@@ -133,7 +125,6 @@
         app:cardElevation="10dp"
         app:cardUseCompatPadding="true"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tvTitle">
 
@@ -152,7 +143,6 @@
                 android:textColor="#6B4A4A"
                 android:textSize="16sp"
                 android:textStyle="bold" />
-
 
             <EditText
                 android:id="@+id/etName"
@@ -176,7 +166,6 @@
                 android:textSize="16sp"
                 android:textStyle="bold" />
 
-
             <EditText
                 android:id="@+id/etAddress"
                 android:layout_width="match_parent"
@@ -187,7 +176,6 @@
                 android:paddingHorizontal="14dp"
                 android:textColor="#6B4A4A"
                 android:textColorHint="#B09A9A" />
-
 
             <TextView
                 android:layout_width="wrap_content"
@@ -215,7 +203,7 @@
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -231,9 +219,7 @@
                     android:text="Deliver"
                     android:textAllCaps="false"
                     android:textColor="#FFFFFF"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null" />
-
+                    android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnPickup"
@@ -248,10 +234,8 @@
                     android:text="Pickup"
                     android:textAllCaps="false"
                     android:textColor="#6B4A4A"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null" />
+                    android:textStyle="bold" />
             </LinearLayout>
-
 
             <TextView
                 android:id="@+id/tvPayment"
@@ -262,14 +246,11 @@
                 android:text="Choose payment method:"
                 android:textColor="#6B4A4A"
                 android:textSize="18sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/topBar" />
+                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -285,9 +266,7 @@
                     android:text="Cash"
                     android:textAllCaps="false"
                     android:textColor="#6B4A4A"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null" />
-
+                    android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnCreditCard"
@@ -302,13 +281,12 @@
                     android:text="Credit Card"
                     android:textAllCaps="false"
                     android:textColor="#6B4A4A"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null" />
+                    android:textStyle="bold" />
             </LinearLayout>
 
             <LinearLayout
                 android:layout_width="wrap_content"
-                android:layout_height="match_parent"
+                android:layout_height="wrap_content"
                 android:orientation="horizontal">
 
                 <androidx.appcompat.widget.AppCompatButton
@@ -324,9 +302,7 @@
                     android:text="Go Back"
                     android:textAllCaps="false"
                     android:textColor="#FFF"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null" />
-
+                    android:textStyle="bold" />
 
                 <androidx.appcompat.widget.AppCompatButton
                     android:id="@+id/btnSubmit"
@@ -341,10 +317,88 @@
                     android:text="Submit"
                     android:textAllCaps="false"
                     android:textColor="#FFF"
-                    android:textStyle="bold"
-                    app:backgroundTint="@null" />
+                    android:textStyle="bold" />
             </LinearLayout>
 
+            <!-- Countdown Card -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/countdownCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:visibility="gone"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="6dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvCountdownTitle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="⏳ Confirming your sweet order"
+                        android:textColor="#6B4A4A"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/quicksand_regular" />
+
+                    <TextView
+                        android:id="@+id/tvTimer"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="10 seconds remaining"
+                        android:textColor="#C04A7A"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        android:fontFamily="@font/quicksand_regular" />
+
+                    <ProgressBar
+                        android:id="@+id/progressCountdown"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="match_parent"
+                        android:layout_height="12dp"
+                        android:layout_marginTop="14dp"
+                        android:max="10"
+                        android:progress="10"
+                        android:progressTint="#E88AB0"
+                        android:indeterminate="false" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnCancelOrder"
+                            android:layout_width="110dp"
+                            android:layout_height="38dp"
+                            android:background="@drawable/btn_pink_outline"
+                            android:backgroundTint="@null"
+                            android:text="Cancel"
+                            android:textAllCaps="false"
+                            android:textColor="#6B4A4A" />
+
+                        <androidx.appcompat.widget.AppCompatButton
+                            android:id="@+id/btnModify"
+                            android:layout_width="110dp"
+                            android:layout_height="38dp"
+                            android:layout_marginStart="20dp"
+                            android:background="@drawable/btn_pink_outline"
+                            android:backgroundTint="@null"
+                            android:text="Edit"
+                            android:textAllCaps="false"
+                            android:textColor="#6B4A4A" />
+                    </LinearLayout>
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
 
         </LinearLayout>
     </androidx.cardview.widget.CardView>

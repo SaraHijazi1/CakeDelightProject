@@ -1,23 +1,56 @@
 package com.example.cakedelightproject;
 
+import android.Manifest;
+import android.app.NotificationChannel;
+import android.app.NotificationManager;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
+import android.os.Build;
 import android.os.Bundle;
+import android.os.CountDownTimer;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.app.ActivityCompat;
+import androidx.core.app.NotificationCompat;
+import androidx.core.app.NotificationManagerCompat;
 
 public class CreditCardActivity extends AppCompatActivity {
 
-    private EditText etCardNumber, etCardName, etExpiry, etCvv;
-    private TextView tvCartCount;
+    private static final String CHANNEL_ID = "cake_delight_orders";
+    private static final int NOTIFICATION_PERMISSION_CODE = 200;
 
+    private EditText etCardNumber, etCardName, etExpiry, etCvv;
+    private TextView tvCartCount, tvTimer;
+    private View btnCancelOrder, btnModify, countdownCard;
+    private ProgressBar progressCountdown;
+
+    private CountDownTimer countDownTimer;
+    private boolean isConfirmed = false;
+    private AppDatabase db;
+
+    private String deliveryMethod = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_credit_card);
+
+        db = AppDatabase.getInstance(this);
+        CartManager.init(this);
+        createNotificationChannel();
+        requestNotificationPermission();
+
+        deliveryMethod = getIntent().getStringExtra("deliveryMethod");
+        if (deliveryMethod == null) {
+            deliveryMethod = "";
+        }
 
         etCardNumber = findViewById(R.id.etCardNumber);
         etCardName = findViewById(R.id.etHolderName);
@@ -25,9 +58,16 @@ public class CreditCardActivity extends AppCompatActivity {
         etCvv = findViewById(R.id.etCvv);
 
         tvCartCount = findViewById(R.id.tvCartCount);
+        tvTimer = findViewById(R.id.tvTimer);
+        btnCancelOrder = findViewById(R.id.btnCancelOrder);
+        btnModify = findViewById(R.id.btnModify);
+        countdownCard = findViewById(R.id.countdownCard);
+        progressCountdown = findViewById(R.id.progressCountdown);
+
         tvCartCount.setText(String.valueOf(CartManager.getCount()));
+        countdownCard.setVisibility(View.GONE);
 
-
+        findViewById(R.id.btnExit).setOnClickListener(v -> finishAffinity());
         findViewById(R.id.btnGoBack).setOnClickListener(v -> finish());
 
         findViewById(R.id.btnPayNow).setOnClickListener(v -> {
@@ -36,33 +76,60 @@ public class CreditCardActivity extends AppCompatActivity {
             String expiry = etExpiry.getText().toString().trim();
             String cvv = etCvv.getText().toString().trim();
 
-
-            if (cardNumber.length() != 16) {
-                etCardNumber.setError("Card number must be 16 digits");
-                return;
-            }
-
-            if (!expiry.matches("(0[1-9]|1[0-2])/[0-9]{2}")) {
-                etExpiry.setError("Use format MM/YY");
-                return;
-            }
-
-            if (cvv.length() != 3) {
-                etCvv.setError("CVV must be 3 digits");
-                return;
-            }
-
             if (cardNumber.isEmpty() || name.isEmpty() || expiry.isEmpty() || cvv.isEmpty()) {
                 Toast.makeText(this, "Please fill card details", Toast.LENGTH_SHORT).show();
                 return;
             }
 
-            Toast.makeText(this, "Thanks For Choosing Cake Delight \uD83D\uDC97", Toast.LENGTH_LONG).show();
-            CartManager.clear();
-            Intent intent = new Intent(CreditCardActivity.this, MainActivity.class);
-            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
-            startActivity(intent);
-            finish();
+            if (cardNumber.length() != 16) {
+                etCardNumber.setError("Card number must be 16 digits");
+                etCardNumber.requestFocus();
+                return;
+            }
+
+            if (!expiry.matches("(0[1-9]|1[0-2])/[0-9]{2}")) {
+                etExpiry.setError("Use format MM/YY");
+                etExpiry.requestFocus();
+                return;
+            }
+
+            if (cvv.length() != 3) {
+                etCvv.setError("CVV must be 3 digits");
+                etCvv.requestFocus();
+                return;
+            }
+
+            if (countDownTimer != null) {
+                countDownTimer.cancel();
+            }
+
+            isConfirmed = false;
+            countdownCard.setVisibility(View.VISIBLE);
+            progressCountdown.setProgress(10);
+            btnCancelOrder.setVisibility(View.VISIBLE);
+            btnModify.setVisibility(View.VISIBLE);
+
+            Toast.makeText(this, "You can cancel or edit your order0 in 10 seconds ⏳", Toast.LENGTH_LONG).show();
+            startCountdown();
+        });
+
+        btnCancelOrder.setOnClickListener(v -> {
+            if (!isConfirmed && countDownTimer != null) {
+                countDownTimer.cancel();
+                tvTimer.setText("Payment Cancelled ❌");
+                progressCountdown.setProgress(0);
+                btnCancelOrder.setVisibility(View.GONE);
+                btnModify.setVisibility(View.GONE);
+                Toast.makeText(this, "Payment cancelled", Toast.LENGTH_SHORT).show();
+            }
+        });
+
+        btnModify.setOnClickListener(v -> {
+            if (!isConfirmed && countDownTimer != null) {
+                countDownTimer.cancel();
+                countdownCard.setVisibility(View.GONE);
+                Toast.makeText(this, "You can edit card details now", Toast.LENGTH_SHORT).show();
+            }
         });
     }
 
@@ -70,5 +137,120 @@ public class CreditCardActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         tvCartCount.setText(String.valueOf(CartManager.getCount()));
+    }
+
+    private void startCountdown() {
+        tvTimer.setText("10 seconds remaining");
+        progressCountdown.setProgress(10);
+
+        countDownTimer = new CountDownTimer(10000, 1000) {
+            @Override
+            public void onTick(long millisUntilFinished) {
+                int secondsLeft = (int) (millisUntilFinished / 1000);
+                tvTimer.setText(secondsLeft + " seconds remaining");
+                progressCountdown.setProgress(secondsLeft);
+            }
+
+            @Override
+            public void onFinish() {
+                tvTimer.setText("Payment Confirmed ✅");
+                isConfirmed = true;
+                progressCountdown.setProgress(0);
+                btnCancelOrder.setVisibility(View.GONE);
+                btnModify.setVisibility(View.GONE);
+
+                tvTimer.postDelayed(() -> {
+
+                    OrderEntity order = new OrderEntity();
+
+                    SharedPreferences sp = getSharedPreferences("app_prefs", MODE_PRIVATE);
+                    String currentPhone = sp.getString("currentUserPhone", "");
+                    String currentUserKey = sp.getString("currentUserKey", "");
+                    String currentUsername = sp.getString("currentUsername", "");
+
+                    order.userKey = currentUserKey;
+                    order.username = currentUsername;
+                    order.phone = currentPhone;
+                    order.total = CartManager.getTotal();
+                    order.paymentMethod = "credit";
+                    order.deliveryMethod = deliveryMethod;
+                    order.timestamp = System.currentTimeMillis();
+
+                    db.orderDao().insertOrder(order);
+
+                    Toast.makeText(CreditCardActivity.this, "Order saved ✅", Toast.LENGTH_LONG).show();
+
+                    showOrderNotification();
+                    CartManager.clear();
+
+                    Intent intent = new Intent(CreditCardActivity.this, MainActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_NEW_TASK);
+                    startActivity(intent);
+                    finish();
+
+                }, 1500);
+            }
+        }.start();
+    }
+
+    private void requestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                ActivityCompat.requestPermissions(
+                        this,
+                        new String[]{Manifest.permission.POST_NOTIFICATIONS},
+                        NOTIFICATION_PERMISSION_CODE
+                );
+            }
+        }
+    }
+
+    private void createNotificationChannel() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            NotificationChannel channel = new NotificationChannel(
+                    CHANNEL_ID,
+                    "Cake Delight Orders",
+                    NotificationManager.IMPORTANCE_DEFAULT
+            );
+            channel.setDescription("Order confirmation notifications");
+
+            NotificationManager manager = getSystemService(NotificationManager.class);
+            if (manager != null) {
+                manager.createNotificationChannel(channel);
+            }
+        }
+    }
+
+    private void showOrderNotification() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            if (ActivityCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this, "Notification permission not granted", Toast.LENGTH_SHORT).show();
+                return;
+            }
+        }
+
+        NotificationCompat.Builder builder = new NotificationCompat.Builder(this, CHANNEL_ID)
+                .setSmallIcon(R.mipmap.ic_launcher)
+                .setContentTitle("Payment Confirmed 💳")
+                .setContentText("Cake Delight received your card payment")
+                .setPriority(NotificationCompat.PRIORITY_HIGH)
+                .setAutoCancel(true);
+
+        NotificationManagerCompat.from(this).notify(2, builder.build());
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] permissions, @NonNull int[] grantResults) {
+        super.onRequestPermissionsResult(requestCode, permissions, grantResults);
+
+        if (requestCode == NOTIFICATION_PERMISSION_CODE) {
+            if (grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED) {
+                Toast.makeText(this, "Notifications enabled", Toast.LENGTH_SHORT).show();
+            } else {
+                Toast.makeText(this, "Notifications permission denied", Toast.LENGTH_SHORT).show();
+            }
+        }
     }
 }

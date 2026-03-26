@@ -42,6 +42,22 @@ public class TartsActivity extends AppCompatActivity {
         TextView navCupcake = findViewById(R.id.nav_cupcake);
         TextView navTarts = findViewById(R.id.nav_tarts);
         TextView navCinnamon = findViewById(R.id.nav_cinnamon);
+        TextView navOrders = findViewById(R.id.nav_orders);
+
+        //  My Orders (المهم)
+        navOrders.setOnClickListener(v -> {
+
+            SharedPreferences mo = getSharedPreferences("app_prefs", MODE_PRIVATE);
+            boolean isLogged = mo.getBoolean("isLoggedIn", false);
+
+            if (isLogged) {
+                startActivity(new Intent(TartsActivity.this, MyOrdersActivity.class));
+            } else {
+                showDialogOrders();
+            }
+
+            drawerLayout.closeDrawer(GravityCompat.START);
+        });
 
 
         navCake.setOnClickListener(v -> {
@@ -74,13 +90,14 @@ public class TartsActivity extends AppCompatActivity {
             finish();
         });
 
-
         updateCartCount();
 
         // فتح المنيو
         findViewById(R.id.btnMenu).setOnClickListener(v ->
                 drawerLayout.openDrawer(GravityCompat.START)
         );
+
+
 
 
 
@@ -139,6 +156,24 @@ public class TartsActivity extends AppCompatActivity {
 
         android.app.Dialog dialog = new android.app.Dialog(this);
         dialog.setContentView(R.layout.dialog_login_required);
+
+        dialog.getWindow().setBackgroundDrawable(
+                new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+        );
+
+        dialog.findViewById(R.id.btnCancelDialog).setOnClickListener(v -> dialog.dismiss());
+
+        dialog.findViewById(R.id.btnOkDialog).setOnClickListener(v -> {
+            dialog.dismiss();
+            startActivity(new Intent(TartsActivity.this, LoginSignupActivity.class));
+        });
+
+        dialog.show();
+    }
+
+    private void showDialogOrders() {
+        android.app.Dialog dialog = new android.app.Dialog(this);
+        dialog.setContentView(R.layout.dialog_orders);
 
         dialog.getWindow().setBackgroundDrawable(
                 new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)

@@ -41,6 +41,23 @@ public class EclairActivity extends AppCompatActivity {
         TextView navCupcake = findViewById(R.id.nav_cupcake);
         TextView navTarts = findViewById(R.id.nav_tarts);
         TextView navCinnamon = findViewById(R.id.nav_cinnamon);
+        TextView navOrders = findViewById(R.id.nav_orders);
+
+        //  My Orders (المهم)
+        navOrders.setOnClickListener(v -> {
+
+            SharedPreferences mo = getSharedPreferences("app_prefs", MODE_PRIVATE);
+            boolean isLogged = mo.getBoolean("isLoggedIn", false);
+
+            if (isLogged) {
+                startActivity(new Intent(EclairActivity.this, MyOrdersActivity.class));
+            } else {
+                showDialogOrders();
+            }
+
+            drawerLayout.closeDrawer(GravityCompat.START);
+        });
+
 
 
         navCake.setOnClickListener(v -> {
@@ -163,6 +180,24 @@ public class EclairActivity extends AppCompatActivity {
 
         dialog.show();
     }
+    private void showDialogOrders() {
+        android.app.Dialog dialog = new android.app.Dialog(this);
+        dialog.setContentView(R.layout.dialog_orders);
+
+        dialog.getWindow().setBackgroundDrawable(
+                new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT)
+        );
+
+        dialog.findViewById(R.id.btnCancelDialog).setOnClickListener(v -> dialog.dismiss());
+
+        dialog.findViewById(R.id.btnOkDialog).setOnClickListener(v -> {
+            dialog.dismiss();
+            startActivity(new Intent(EclairActivity.this, LoginSignupActivity.class));
+        });
+
+        dialog.show();
+    }
+
 
     private void animateAddToCart(View view) {
         view.animate()
