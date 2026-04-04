@@ -1,8 +1,10 @@
 package com.example.cakedelightproject;
 
 import android.Manifest;
+import android.app.AlarmManager;
 import android.app.NotificationChannel;
 import android.app.NotificationManager;
+import android.app.PendingIntent;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.content.pm.PackageManager;
@@ -77,13 +79,11 @@ public class CreditCardActivity extends AppCompatActivity {
             String expiry = etExpiry.getText().toString().trim();
             String cvv = etCvv.getText().toString().trim();
 
-            // 🔥 امسحي الأخطاء القديمة
             etCardNumber.setError(null);
             etCardName.setError(null);
             etExpiry.setError(null);
             etCvv.setError(null);
 
-            // 🔴 الفحص الصحيح
             if (cardNumber.isEmpty()) {
                 etCardNumber.setError("Required");
                 etCardNumber.requestFocus();
@@ -205,6 +205,8 @@ public class CreditCardActivity extends AppCompatActivity {
 
                     db.orderDao().insertOrder(order);
 
+                    scheduleReminder(deliveryMethod);
+
                     Toast.makeText(CreditCardActivity.this, "Order saved ✅", Toast.LENGTH_LONG).show();
 
                     showOrderNotification();
@@ -218,6 +220,31 @@ public class CreditCardActivity extends AppCompatActivity {
                 }, 1500);
             }
         }.start();
+    }
+
+    private void scheduleReminder(String deliveryMethod) {
+        AlarmManager alarmManager = (AlarmManager) getSystemService(ALARM_SERVICE);
+
+        Intent intent = new Intent(this, OrderReminderReceiver.class);
+
+        if ("Pickup".equalsIgnoreCase(deliveryMethod)) {
+            intent.putExtra("type", "pickup");
+        } else {
+            intent.putExtra("type", "delivery");
+        }
+
+        PendingIntent pendingIntent = PendingIntent.getBroadcast(
+                this,
+                (int) System.currentTimeMillis(),
+                intent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+        );
+
+        long triggerTime = System.currentTimeMillis() + (6 * 60 * 1000);
+
+        if (alarmManager != null) {
+            alarmManager.set(AlarmManager.RTC_WAKEUP, triggerTime, pendingIntent);
+        }
     }
 
     private void requestNotificationPermission() {

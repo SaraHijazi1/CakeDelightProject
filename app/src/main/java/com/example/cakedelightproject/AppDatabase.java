@@ -19,6 +19,7 @@ public abstract class AppDatabase extends RoomDatabase {
                             context.getApplicationContext(),
                             AppDatabase.class,
                             "cake_db"
+
                     )
                     .fallbackToDestructiveMigration()
                     .allowMainThreadQueries()
